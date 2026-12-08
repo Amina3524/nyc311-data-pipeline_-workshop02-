@@ -1,0 +1,10 @@
+# Shell scripts run inside Linux containers: they must keep Linux line endings (LF),
+# even when cloned on Windows. With Windows endings (CRLF), bash fails with
+# errors like "$'\r': command not found".
+*.sh text eol=lf
+
+# The same for SQL, Python and YAML: identical files on every PC.
+*.sql text eol=lf
+*.py  text eol=lf
+*.yml text eol=lf
+*.csv text eol=lf

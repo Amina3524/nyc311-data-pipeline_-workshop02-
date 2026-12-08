@@ -1,0 +1,18 @@
+.env
+
+# --- Data files ---
+# Only data/test_batches/ is shared.
+data/raw/*.csv
+data/workshop1/*.csv
+data/incoming/*.csv
+data/archive/*.csv
+data/failed/*.csv
+
+# --- Airflow / Python leftovers ---
+__pycache__/
+logs/
+
+# --- Temporary files (Office, KNIME, editors) ---
+~$*
+*.tmp
+.vscode/
