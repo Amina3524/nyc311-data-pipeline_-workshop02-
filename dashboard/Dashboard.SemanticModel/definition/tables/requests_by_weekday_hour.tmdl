@@ -1,0 +1,43 @@
+table requests_by_weekday_hour
+	lineageTag: be8b10e1-0a93-475b-b566-3d7f696718e1
+
+	column weekday_number
+		dataType: double
+		lineageTag: 4aa15618-f018-44bb-8979-f650ff4def80
+		summarizeBy: none
+		sourceColumn: weekday_number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hour_of_day
+		dataType: double
+		lineageTag: fcab55cb-4182-447d-89cb-f8c350a9401b
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column requests
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e9157bf-38b9-46a0-8ac9-e45d88a4c2a1
+		summarizeBy: sum
+		sourceColumn: requests
+
+		annotation SummarizationSetBy = Automatic
+
+	partition requests_by_weekday_hour = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "nyc311"),
+				    public_v_requests_by_weekday_hour = Source{[Schema="analytics",Item="v_requests_by_weekday_hour"]}[Data]
+				in
+				    public_v_requests_by_weekday_hour
+
+	annotation PBI_ResultType = Table
+
