@@ -16,3 +16,6 @@ logs/
 ~$*
 *.tmp
 .vscode/
+
+# --- Power BI local files ---
+**/.pbi/
