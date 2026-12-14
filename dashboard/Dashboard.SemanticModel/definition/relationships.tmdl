@@ -80,3 +80,17 @@ relationship AutoDetected_14c7355b-0821-4c4e-b2ad-1a254b11a5f8
 	fromColumn: top3_types_by_borough.complaint_type
 	toColumn: top_complaint_types.complaint_type
 
+relationship 5706d9e8-7aab-4edc-a516-ae9087342b9d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'analytics v_agency_monthly_performance'.month
+	toColumn: LocalDateTable_5f9f734f-1689-43de-8921-8e43f4e4c9cb.Date
+
+relationship AutoDetected_72dbbf57-50df-4edb-976f-6848bc76ca49
+	fromColumn: 'analytics v_agency_monthly_performance'.agency_name
+	toColumn: resolution_by_agency.agency_name
+
+relationship AutoDetected_73783233-fe79-426f-b017-d79cf7db5418
+	isActive: false
+	fromColumn: 'analytics v_agency_monthly_performance'.agency_name
+	toColumn: open_closed_by_agency.agency_name
+

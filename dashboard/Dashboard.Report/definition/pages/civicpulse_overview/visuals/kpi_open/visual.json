@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "kpi_open",
   "position": {
     "x": 490,
     "y": 170,
-    "z": 0,
-    "width": 440,
+    "z": 2000,
     "height": 110,
+    "width": 440,
     "tabOrder": 660
   },
   "visual": {
@@ -33,21 +33,6 @@
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Open requests'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
     "objects": {
       "value": [
         {
@@ -56,6 +41,21 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Open requests'"
                 }
               }
             }

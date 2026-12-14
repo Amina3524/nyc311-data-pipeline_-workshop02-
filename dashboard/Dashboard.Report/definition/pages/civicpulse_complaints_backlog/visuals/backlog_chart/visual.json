@@ -1,0 +1,202 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "backlog_chart",
+  "position": {
+    "x": 30,
+    "y": 300,
+    "z": 8000,
+    "height": 340,
+    "width": 900,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cp_backlog_aging"
+                    }
+                  },
+                  "Property": "borough"
+                }
+              },
+              "queryRef": "cp_backlog_aging.borough",
+              "nativeQueryRef": "Borough",
+              "active": true,
+              "displayName": "Borough"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cp_backlog_aging"
+                    }
+                  },
+                  "Property": "Backlog 0-7 days"
+                }
+              },
+              "queryRef": "cp_backlog_aging.Backlog 0-7 days",
+              "nativeQueryRef": "0–7 days",
+              "displayName": "0–7 days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cp_backlog_aging"
+                    }
+                  },
+                  "Property": "Backlog 8-30 days"
+                }
+              },
+              "queryRef": "cp_backlog_aging.Backlog 8-30 days",
+              "nativeQueryRef": "8–30 days",
+              "displayName": "8–30 days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cp_backlog_aging"
+                    }
+                  },
+                  "Property": "Backlog 31-90 days"
+                }
+              },
+              "queryRef": "cp_backlog_aging.Backlog 31-90 days",
+              "nativeQueryRef": "31–90 days",
+              "displayName": "31–90 days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cp_backlog_aging"
+                    }
+                  },
+                  "Property": "Backlog 90+ days"
+                }
+              },
+              "queryRef": "cp_backlog_aging.Backlog 90+ days",
+              "nativeQueryRef": "90+ days",
+              "displayName": "90+ days"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "cp_backlog_aging"
+                  }
+                },
+                "Property": "Backlog 0-7 days"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Backlog age by borough'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#17324D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

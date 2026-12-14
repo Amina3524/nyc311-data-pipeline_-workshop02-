@@ -4,7 +4,7 @@
   "position": {
     "x": 30,
     "y": 22,
-    "z": 1000,
+    "z": 6000,
     "height": 58,
     "width": 1250,
     "tabOrder": 52
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Resolution speed varies by agency and problem type",
+                    "value": "Resolution Time & Service Efficiency",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "25pt",
-                      "color": "#17324D",
-                      "bold": true
+                      "color": "#17324d"
                     }
                   }
                 ]

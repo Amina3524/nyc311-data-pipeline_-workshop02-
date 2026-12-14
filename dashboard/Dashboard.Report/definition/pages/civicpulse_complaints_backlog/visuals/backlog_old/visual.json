@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "backlog_old",
+  "position": {
+    "x": 1410,
+    "y": 170,
+    "z": 7000,
+    "height": 110,
+    "width": 480,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cp_backlog_aging"
+                    }
+                  },
+                  "Property": "Backlog 90+ days"
+                }
+              },
+              "queryRef": "cp_backlog_aging.Backlog 90+ days",
+              "nativeQueryRef": "More than 90 days",
+              "displayName": "More than 90 days"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
