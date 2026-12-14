@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f6d824cfc2bb2b4afc04",
+  "position": {
+    "x": 1410,
+    "y": 190,
+    "z": 5000,
+    "height": 110,
+    "width": 480,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "analytics v_agency_monthly_performance"
+                    }
+                  },
+                  "Property": "AP Monthly Growth"
+                }
+              },
+              "queryRef": "analytics v_agency_monthly_performance.AP Monthly Growth",
+              "nativeQueryRef": "Monthly Growth",
+              "displayName": "Monthly Growth"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

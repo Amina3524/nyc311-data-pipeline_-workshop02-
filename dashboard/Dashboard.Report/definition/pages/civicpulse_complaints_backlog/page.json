@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "civicpulse_complaints_backlog",
+  "displayName": "Complaints & Backlog",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "backlog_chart",
+      "target": "reporting_month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_chart",
+      "target": "backlog_total",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_chart",
+      "target": "backlog_early",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_chart",
+      "target": "backlog_mid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_chart",
+      "target": "backlog_old",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_chart",
+      "target": "backlog_detail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_chart",
+      "target": "complaint_ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_detail",
+      "target": "reporting_month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_detail",
+      "target": "backlog_total",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_detail",
+      "target": "backlog_early",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_detail",
+      "target": "backlog_mid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_detail",
+      "target": "backlog_old",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_detail",
+      "target": "backlog_chart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "backlog_detail",
+      "target": "complaint_ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "complaint_ranking",
+      "target": "reporting_month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "complaint_ranking",
+      "target": "backlog_total",
+      "type": "NoFilter"
+    },
+    {
+      "source": "complaint_ranking",
+      "target": "backlog_early",
+      "type": "NoFilter"
+    },
+    {
+      "source": "complaint_ranking",
+      "target": "backlog_mid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "complaint_ranking",
+      "target": "backlog_old",
+      "type": "NoFilter"
+    },
+    {
+      "source": "complaint_ranking",
+      "target": "backlog_chart",
+      "type": "NoFilter"
+    },
+    {
+      "source": "complaint_ranking",
+      "target": "backlog_detail",
+      "type": "NoFilter"
+    }
+  ]
+}

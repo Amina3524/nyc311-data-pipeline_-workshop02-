@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "sample_footer",
+  "name": "e3962d9c389ff9a34815",
   "position": {
     "x": 30,
-    "y": 1032,
-    "z": 1000,
-    "height": 30,
+    "y": 22,
+    "z": 8002,
+    "height": 58,
     "width": 1250,
-    "tabOrder": 1062
+    "tabOrder": 8001
   },
   "visual": {
     "visualType": "textbox",
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "2% sample of 2024 requests. Compare shares and rankings, not city totals.",
+                    "value": "Agency Performance & Trends",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#536575",
-                      "bold": false
+                      "fontSize": "25pt",
+                      "color": "#17324d"
                     }
                   }
                 ]

@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["kpi_overview","monthly_requests","open_closed_by_agency","open_requests_by_borough","requests","requests_by_hour","requests_by_borough","requests_by_weekday","requests_by_weekday_hour","resolution_by_agency","resolution_by_type","top_complaint_types","solved_within_by_agency","top3_types_by_borough","top_zip_codes"]
+annotation PBI_QueryOrder = ["kpi_overview","monthly_requests","open_closed_by_agency","open_requests_by_borough","requests","requests_by_hour","requests_by_borough","requests_by_weekday","requests_by_weekday_hour","resolution_by_agency","resolution_by_type","top_complaint_types","solved_within_by_agency","top3_types_by_borough","top_zip_codes","analytics v_agency_monthly_performance","cp_backlog_aging","cp_complaint_rank_change"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -33,6 +33,10 @@ ref table top_complaint_types
 ref table solved_within_by_agency
 ref table top3_types_by_borough
 ref table top_zip_codes
+ref table 'analytics v_agency_monthly_performance'
+ref table LocalDateTable_5f9f734f-1689-43de-8921-8e43f4e4c9cb
+ref table cp_backlog_aging
+ref table cp_complaint_rank_change
 
 ref cultureInfo en-US
 

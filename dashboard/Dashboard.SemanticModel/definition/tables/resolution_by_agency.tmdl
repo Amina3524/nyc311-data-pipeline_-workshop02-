@@ -25,7 +25,7 @@ table resolution_by_agency
 		dataType: int64
 		formatString: 0
 		lineageTag: e153acea-f4af-43d5-b93f-4697bd0a9081
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: nb_requests
 
 		annotation SummarizationSetBy = Automatic
@@ -34,7 +34,7 @@ table resolution_by_agency
 		dataType: int64
 		formatString: 0
 		lineageTag: 4b3de875-8d03-4c69-80e4-1b5584c71710
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: nb_closed_valid
 
 		annotation SummarizationSetBy = Automatic
@@ -42,7 +42,7 @@ table resolution_by_agency
 	column median_hours
 		dataType: double
 		lineageTag: c6181ee4-d1e9-4335-abde-8426e3fdb12a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: median_hours
 
 		annotation SummarizationSetBy = Automatic

@@ -1,0 +1,84 @@
+table cp_complaint_rank_change
+	lineageTag: 9d45ce02-54a8-420c-a3a9-112325bca42f
+
+	measure 'Complaint Requests' = IF(HASONEVALUE(cp_complaint_rank_change[reporting_month]), SUM(cp_complaint_rank_change[requests]))
+		formatString: #,0
+		lineageTag: a0b66e7c-691c-438d-988e-ad17af91184d
+
+	column reporting_month
+		dataType: string
+		lineageTag: 3b21f84f-6618-403b-8cbb-2c9b7ee72a1d
+		summarizeBy: none
+		sourceColumn: reporting_month
+
+	column rank_in_month
+		dataType: int64
+		formatString: #,0
+		lineageTag: 80a34890-1faf-4bce-8769-b6b3b15c6848
+		summarizeBy: none
+		sourceColumn: rank_in_month
+
+	column complaint_type
+		dataType: string
+		lineageTag: 4cdaae9a-8bcc-496c-8fd2-5ec1b565b444
+		summarizeBy: none
+		sourceColumn: complaint_type
+
+	column requests
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9ff1f921-e905-4879-b3b5-a0f10f56fd48
+		summarizeBy: none
+		sourceColumn: requests
+
+	column rank_movement
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8aa9a5e7-8848-4cc5-b44a-d936aa2730ac
+		summarizeBy: none
+		sourceColumn: rank_movement
+
+	column 'Reporting Month' =
+
+			FORMAT(
+			    DATE(
+			        VALUE(LEFT('cp_complaint_rank_change'[reporting_month], 4)),
+			        VALUE(RIGHT('cp_complaint_rank_change'[reporting_month], 2)),
+			        1
+			    ),
+			    "mmmm yyyy",
+			    "en-US"
+			)
+		lineageTag: 1b83cbe9-43b0-4065-8ce3-031e9047fc92
+		summarizeBy: none
+		sortByColumn: MonthSort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthSort =
+
+			VALUE(
+			    SUBSTITUTE(
+			        'cp_complaint_rank_change'[reporting_month],
+			        "-",
+			        ""
+			    )
+			)
+		formatString: 0
+		lineageTag: 53a9702f-c390-4540-829d-d83efbd57ddc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cp_complaint_rank_change = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "nyc311", [Query="SELECT to_char(month, 'YYYY-MM') AS reporting_month, rank_in_month, complaint_type, requests, rank_movement FROM analytics.mv_complaint_rank_change"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"reporting_month", type text}, {"rank_in_month", Int64.Type}, {"complaint_type", type text}, {"requests", Int64.Type}, {"rank_movement", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

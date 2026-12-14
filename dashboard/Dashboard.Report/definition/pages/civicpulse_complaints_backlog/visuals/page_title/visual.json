@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "sample_footer",
+  "name": "page_title",
   "position": {
     "x": 30,
-    "y": 1032,
-    "z": 1000,
-    "height": 30,
-    "width": 1250,
-    "tabOrder": 1062
+    "y": 22,
+    "z": 0,
+    "height": 58,
+    "width": 1800,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "2% sample of 2024 requests. Compare shares and rankings, not city totals.",
+                    "value": "Complaint Trends & Backlog Analysis",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#536575"
+                      "fontSize": "25pt",
+                      "color": "#17324d"
                     }
                   }
                 ]
@@ -32,7 +33,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

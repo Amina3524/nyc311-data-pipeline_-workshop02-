@@ -1,0 +1,177 @@
+table 'analytics v_agency_monthly_performance'
+	lineageTag: e724c960-0116-44cf-8a4a-c7441e0ca9eb
+
+	measure 'AP Total Requests' =
+
+			SUM('analytics v_agency_monthly_performance'[total_requests])
+		formatString: 0
+		lineageTag: a77dd430-1ec3-4709-b3b2-567abdc0b7fa
+
+	measure 'AP Closed Requests' =
+
+			SUM('analytics v_agency_monthly_performance'[closed_requests])
+		formatString: 0
+		lineageTag: 45e713c7-097d-433d-ac03-47f49852b771
+
+	measure 'AP Closure Rate' =
+
+			DIVIDE([AP Closed Requests], [AP Total Requests])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 432d96c5-5d64-4891-9b2e-247b56278406
+
+	measure 'AP Monthly Growth' =
+
+			VAR PreviousRequests =
+			    SUM(
+			        'analytics v_agency_monthly_performance'[previous_month_requests]
+			    )
+			RETURN
+			    IF(
+			        HASONEVALUE(
+			            'analytics v_agency_monthly_performance'[month]
+			        ),
+			        DIVIDE(
+			            [AP Total Requests] - PreviousRequests,
+			            PreviousRequests
+			        ),
+			        BLANK()
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8bd59a47-2f0f-4273-bf9d-5fec7e95be0e
+
+	column month
+		dataType: dateTime
+		formatString: mmmm yyyy
+		lineageTag: 3669ee49-4771-4325-b646-f05855123e8d
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 5706d9e8-7aab-4edc-a516-ae9087342b9d
+			defaultHierarchy: LocalDateTable_5f9f734f-1689-43de-8921-8e43f4e4c9cb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column agency
+		dataType: string
+		lineageTag: 241ccf50-bbd3-489f-abbb-69f63ead54b2
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_name
+		dataType: string
+		lineageTag: dabf6367-8a58-4e76-b8ae-e0795278ee23
+		summarizeBy: none
+		sourceColumn: agency_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_requests
+		dataType: int64
+		formatString: 0
+		lineageTag: fadebb27-fa0a-48da-995d-7c9dd7d98eff
+		summarizeBy: sum
+		sourceColumn: total_requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column closed_requests
+		dataType: int64
+		formatString: 0
+		lineageTag: e1d956c5-7647-47fb-80d2-e70411b132a5
+		summarizeBy: sum
+		sourceColumn: closed_requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_requests
+		dataType: int64
+		formatString: 0
+		lineageTag: bb182fd4-e2cc-4a47-8f6b-a50bd9f2a9e6
+		summarizeBy: sum
+		sourceColumn: open_requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column closure_rate
+		dataType: double
+		lineageTag: 032b265d-7f82-40a9-bce4-3a11c1ac75ed
+		summarizeBy: sum
+		sourceColumn: closure_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_resolution_hours
+		dataType: double
+		lineageTag: 0a1dfca4-d88b-4b3d-b811-c94f573216d7
+		summarizeBy: sum
+		sourceColumn: median_resolution_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column previous_month_requests
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d4208af-8615-43e7-adfd-32c29e5b4c76
+		summarizeBy: sum
+		sourceColumn: previous_month_requests
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_growth_pct
+		dataType: double
+		lineageTag: 180b155c-fd19-4320-923a-925ad730d3c1
+		summarizeBy: sum
+		sourceColumn: monthly_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column workload_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: d3c885fb-abbb-4d7e-88a0-4f1e6e1cedc7
+		summarizeBy: sum
+		sourceColumn: workload_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column closure_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f7bef5c-0806-462e-9c0a-b9d61b93658b
+		summarizeBy: sum
+		sourceColumn: closure_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column workload_share_pct
+		dataType: double
+		lineageTag: 3a809090-aeda-4b13-b66b-089ba4b99276
+		summarizeBy: sum
+		sourceColumn: workload_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'analytics v_agency_monthly_performance' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "nyc311"),
+				    analytics_v_agency_monthly_performance = Source{[Schema="analytics",Item="v_agency_monthly_performance"]}[Data]
+				in
+				    analytics_v_agency_monthly_performance

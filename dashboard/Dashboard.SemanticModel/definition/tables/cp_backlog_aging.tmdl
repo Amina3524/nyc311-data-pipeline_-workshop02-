@@ -1,0 +1,76 @@
+table cp_backlog_aging
+	lineageTag: f728e4ef-43f5-4bd6-aee5-2d113d215d92
+
+	measure 'Backlog Requests' = COALESCE(SUM(cp_backlog_aging[open_requests]), 0)
+		formatString: #,0
+		lineageTag: 43a61309-6ecd-427c-9c53-2e53665f3cc2
+
+	measure 'Backlog 0-30 days' = CALCULATE([Backlog Requests], cp_backlog_aging[bucket_order] IN {1, 2})
+		formatString: #,0
+		lineageTag: ebc05372-eb09-4c48-b081-40a9c85ffc69
+
+	measure 'Backlog 0-7 days' = CALCULATE([Backlog Requests], cp_backlog_aging[bucket_order] = 1)
+		formatString: #,0
+		lineageTag: acb1f29b-ab26-41f5-8cf0-a1329562bac9
+
+	measure 'Backlog 8-30 days' = CALCULATE([Backlog Requests], cp_backlog_aging[bucket_order] = 2)
+		formatString: #,0
+		lineageTag: d1e7045f-4a82-45c3-984f-e11599579c98
+
+	measure 'Backlog 31-90 days' = CALCULATE([Backlog Requests], cp_backlog_aging[bucket_order] = 3)
+		formatString: #,0
+		lineageTag: 5b1f2e9a-df3f-4843-bc45-08213692c0f6
+
+	measure 'Backlog 90+ days' = CALCULATE([Backlog Requests], cp_backlog_aging[bucket_order] = 4)
+		formatString: #,0
+		lineageTag: e41548e2-e37c-41cf-8a94-f8fcf2adb142
+
+	column borough
+		dataType: string
+		lineageTag: d78b64a3-f6c4-4824-a132-3727003ca723
+		summarizeBy: none
+		sourceColumn: borough
+
+	column bucket_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b0a4e3d-2302-4018-98cb-bdc5427e0a07
+		summarizeBy: none
+		sourceColumn: bucket_order
+
+	column age_bucket
+		dataType: string
+		lineageTag: da2a3db0-cb3e-4363-85de-460857d6451e
+		summarizeBy: none
+		sourceColumn: age_bucket
+
+	column open_requests
+		dataType: int64
+		formatString: #,0
+		lineageTag: 648069c2-1546-443b-a2ab-286e2eb86057
+		summarizeBy: none
+		sourceColumn: open_requests
+
+	column pct_of_borough_backlog
+		dataType: double
+		formatString: 0.00
+		lineageTag: 27c9a309-ad84-47c2-947a-1b3a6aebf776
+		summarizeBy: none
+		sourceColumn: pct_of_borough_backlog
+
+	column as_of_date
+		dataType: string
+		lineageTag: 39c4ca1b-c8d9-4fd4-89b3-e744ecb8d38b
+		summarizeBy: none
+		sourceColumn: as_of_date
+
+	partition cp_backlog_aging = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5433", "nyc311", [Query="SELECT borough, bucket_order, age_bucket, open_requests, pct_of_borough_backlog::double precision AS pct_of_borough_backlog, as_of_date::text AS as_of_date FROM analytics.mv_backlog_aging"]),
+				    Typed = Table.TransformColumnTypes(Source, {{"borough", type text}, {"bucket_order", Int64.Type}, {"age_bucket", type text}, {"open_requests", Int64.Type}, {"pct_of_borough_backlog", type number}, {"as_of_date", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

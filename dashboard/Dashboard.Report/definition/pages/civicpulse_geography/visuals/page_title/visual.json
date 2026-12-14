@@ -4,7 +4,7 @@
   "position": {
     "x": 30,
     "y": 22,
-    "z": 1000,
+    "z": 7000,
     "height": 58,
     "width": 1250,
     "tabOrder": 52
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Brooklyn leads request volume; Queens has most open requests",
+                    "value": "Geographical Distribution & Complaint Patterns",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "25pt",
-                      "color": "#17324D",
-                      "bold": true
+                      "color": "#17324d"
                     }
                   }
                 ]
