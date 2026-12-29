@@ -110,23 +110,20 @@ FROM audit.request_history WHERE request_id = 80000001 ORDER BY history_id;
 -- expected: 2 lines:  Closed -> In Progress (closed date emptied)
 --                     In Progress -> Closed (closed date back)
 
-
 -- ---------------------------------------------------------------------
--- TEST 8 — Refresh of the dashboard views (needs sql/04_analytics.sql)
+-- TEST 8 — Refresh of the dashboard materialized views
+-- (needs sql/04_refresh_analytics.sql and the dashboard scripts 20-23)
 -- Run the CALL / SELECT fn_refresh lines ONE BY ONE.
 -- ---------------------------------------------------------------------
 CALL quality.run_checks('TEST_100');
 CALL core.load_full('TEST_100');
 SELECT analytics.fn_refresh('TEST_100');
--- expected NOTICE: fn_refresh(TEST_100): 5 materialized view(s) refreshed
-
-SELECT * FROM analytics.mv_monthly_trend ORDER BY month;   -- run as postgres or powerbi_reader (airflow_loader may not read analytics)
--- expected with TEST_100: 1 row, March 2024, 89 requests, previous month empty
--- (with the real batches: one row per month, and the change vs the previous month)
+-- expected NOTICE: fn_refresh(TEST_100): 2 materialized view(s) refreshed
+--                  (mv_backlog_aging, mv_complaint_rank_change)
 
 SELECT step, status, rows_read, ended_at FROM audit.pipeline_run
 WHERE step = 'refresh_analytics' ORDER BY run_id DESC LIMIT 1;
--- expected: refresh_analytics | SUCCESS | 5
+-- expected: refresh_analytics | SUCCESS | 2
 
 
 -- ---------------------------------------------------------------------
@@ -137,9 +134,8 @@ SELECT c.relname AS view_name,
 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
 WHERE n.nspname = 'analytics' AND c.relkind IN ('v', 'm')
 ORDER BY kind, view_name;
--- expected: 26 rows = 17 Workshop 1 views + 4 monitoring views (view) + 5 materialized
+-- expected: 24 rows = 17 Workshop 1 views + v_agency_monthly_performance
+--           + 4 monitoring views + 2 materialized views
 
 SELECT * FROM analytics.v_kpi_overview;            -- expected with TEST_100: 89 requests
-SELECT * FROM analytics.mv_agency_scorecard ORDER BY speed_rank;
-SELECT * FROM analytics.v_data_quality_summary ORDER BY rule_code;
 SELECT * FROM analytics.v_data_freshness;          -- expected: last_batch TEST_100
