@@ -1,5 +1,5 @@
 -- =====================================================================
--- 04_refresh_analytics.sql  —  Member 2 (database and loading)
+-- 04_analytics.sql  —  Member 2 (database and loading)
 --
 -- analytics.fn_refresh(batch): refreshes EVERY materialized view of the
 -- analytics schema after a successful load, and logs the step in
