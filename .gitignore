@@ -3,6 +3,7 @@
 # --- Data files ---
 # Only data/test_batches/ is shared.
 data/raw/*.csv
+!data/raw/raw_311_2024_sample.csv
 data/workshop1/*.csv
 data/incoming/*.csv
 data/archive/*.csv
