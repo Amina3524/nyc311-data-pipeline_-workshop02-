@@ -1,6 +1,6 @@
 CivicPulse — Workshop 02: Building a Reliable Data Pipeline (NYC 311)
 
-Team 7 · ESI, 2CS SID · SGBD course · Supervised by Prof. Soumia Benkrid
+SG03 · ESI, 2CS SID · Supervised by Prof. Soumia Benkrid
 Bedjbedj Soundous · Elheddi Ilhem · Khiter Nour Elimene · Meliani Amina
 
 In Workshop 01 we loaded a 2024 sample of NYC 311 service requests (45,750 requests) into
